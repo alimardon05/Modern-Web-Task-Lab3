@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="css/teacher-ui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+
+  <main>
+    <header class="dashboard-header">
+      <div>
+        <h3 class="dashboard-title">Dashboard</h3>
+        <p style="color: var(--text-muted); margin-top: 5px;">Manage your lectures and attendance</p>
+      </div>
+      <div class="dashboard-actions">
+        <button class="btn btn--ghost" type="button">Export Data</button>
+        <button class="btn btn--primary" type="button">Settings</button>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+      
+      <section class="card" style="padding: 0; overflow: hidden;">
+        <div class="table-wrap">
+          <table class="responstable">
+            <thead>
+              <tr>
+                <th style="width: 50px;">#</th>
+                <th>Subject Name</th>
+                <th>Batch Code</th>
+                <th>Theory</th>
+                <th>Practical</th>
+                <th>Quick Actions</th>
+                <th>Last Updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>
+                  <a href="add-attendance-static.html" class="link">Modern Web & Mobile Apps</a>
+                  <div style="font-size: 11px; color: var(--text-muted);">CS-2023-A</div>
+                </td>
+                <td><span class="pill" style="background: var(--warning-light); color: var(--warning);">CS23</span></td>
+                <td>12 Sessions</td>
+                <td>6 Labs</td>
+                <td>
+                  <a class="pill pill--action" href="add-attendance-static.html">Add Theory</a>
+                  <a class="pill pill--action" href="add-attendance-static.html">Add Lab</a>
+                </td>
+                <td>
+                  <span style="font-weight: 600;">Today</span>
+                  <span style="color: var(--text-muted); font-size: 12px;">11:20 AM</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>2</td>
+                <td>
+                  <a href="add-attendance-static.html" class="link">Database Systems</a>
+                  <div style="font-size: 11px; color: var(--text-muted);">CS-2022-B</div>
+                </td>
+                <td><span class="pill" style="background: var(--success-light); color: var(--success);">CS22</span></td>
+                <td>9 Sessions</td>
+                <td>0 Labs</td>
+                <td>
+                  <a class="pill pill--action" href="add-attendance-static.html">Add Theory</a>
+                </td>
+                <td>
+                  <span style="font-weight: 600;">Feb 04</span>
+                  <span style="color: var(--text-muted); font-size: 12px;">03:00 PM</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>3</td>
+                <td>
+                  <a href="add-attendance-static.html" class="link">Operating Systems</a>
+                  <div style="font-size: 11px; color: var(--text-muted);">CS-2022-A</div>
+                </td>
+                <td><span class="pill" style="background: var(--success-light); color: var(--success);">CS22</span></td>
+                <td>14 Sessions</td>
+                <td>7 Labs</td>
+                <td>
+                  <a class="pill pill--action" href="add-attendance-static.html">Add Theory</a>
+                  <a class="pill pill--action" href="add-attendance-static.html">Add Lab</a>
+                </td>
+                <td>
+                  <span style="font-weight: 600;">Feb 07</span>
+                  <span style="color: var(--text-muted); font-size: 12px;">01:42 PM</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <small>© 2026 University Portal. UI Enhanced with Metronic Style.</small>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

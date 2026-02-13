@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Attendance</title>
+  <link rel="stylesheet" href="css/teacher-ui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+  <main>
+    <header class="dashboard-header">
+      <div>
+        <h3 class="dashboard-title">New Attendance Entry</h3>
+        <p style="color: var(--text-muted);">Fill in the lecture details below</p>
+      </div>
+      <div class="dashboard-actions">
+        <a class="btn btn--ghost" href="index-static.html">← Back to Dashboard</a>
+      </div>
+    </header>
+
+    <form id="form" action="#" method="post">
+      
+      <section class="card">
+        <h4 class="section-title">Lecture Details</h4>
+        
+        <div class="lecture-grid">
+          
+          <label class="field">
+            <span class="field__label">Subject</span>
+            <select id="sujet" class="field__control">
+              <option selected>Modern Web and Mobile Applications</option>
+              <option>Database Systems</option>
+              <option>Operating Systems</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Topic Covered</span>
+            <input class="field__control" type="text" placeholder="e.g. CSS Grid & Flexbox" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Date</span>
+            <input class="field__control" type="date" value="2026-02-13" />
+          </label>
+
+          <div class="field">
+            <span class="field__label">Select Time Slot</span>
+            <div class="timeslot-wrap">
+              <table class="timelabels">
+                <tr>
+                  <td>08:00</td><td>09:00</td><td>10:00</td><td>11:00</td><td>12:00</td><td>13:00</td><td>14:00</td><td>15:00</td><td>16:00</td>
+                </tr>
+              </table>
+              <table class="timeslots" id="tblTimeSlots">
+                <tr>
+                  <td></td><td></td><td class="brktimeslot"></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                </tr>
+              </table>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">
+              * Click to select active hours. Striped slots are breaks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;">
+          <h4 class="section-title" style="margin:0;">Student List</h4>
+          <span class="pill pill--action">Total: 32</span>
+        </div>
+
+        <div class="attendance-grid">
+          <button type="button" class="student-tile present">
+            <span class="student-tile__roll">CS-001</span>
+            <span class="student-tile__name">Alice Walker</span>
+          </button>
+          
+          <button type="button" class="student-tile present">
+            <span class="student-tile__roll">CS-002</span>
+            <span class="student-tile__name">Bob Martin</span>
+          </button>
+
+          <button type="button" class="student-tile absent">
+            <span class="student-tile__roll">CS-003</span>
+            <span class="student-tile__name">Charlie Davis</span>
+          </button>
+
+          <button type="button" class="student-tile present">
+            <span class="student-tile__roll">CS-004</span>
+            <span class="student-tile__name">Diana Prince</span>
+          </button>
+
+          <button type="button" class="student-tile present">
+            <span class="student-tile__roll">CS-005</span>
+            <span class="student-tile__name">Evan Wright</span>
+          </button>
+
+          <button type="button" class="student-tile present">
+            <span class="student-tile__roll">CS-006</span>
+            <span class="student-tile__name">Fiona Green</span>
+          </button>
+          
+          <button type="button" class="student-tile present"><span class="student-tile__roll">CS-007</span><span class="student-tile__name">George H.</span></button>
+          <button type="button" class="student-tile present"><span class="student-tile__roll">CS-008</span><span class="student-tile__name">Hannah I.</span></button>
+          <button type="button" class="student-tile present"><span class="student-tile__roll">CS-009</span><span class="student-tile__name">Ian J.</span></button>
+          <button type="button" class="student-tile present"><span class="student-tile__roll">CS-010</span><span class="student-tile__name">Jack K.</span></button>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="btn btn--success" id="all_present">Mark All Present</button>
+          <button type="button" class="btn btn--danger" id="all_absent">Mark All Absent</button>
+          <div style="flex:1"></div> <button type="submit" class="btn btn--primary" style="padding-left: 2rem; padding-right: 2rem;">Save Attendance</button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <script>
+    // Simple Interaction Script
+    const tiles = document.querySelectorAll(".student-tile");
+    tiles.forEach(t => {
+      t.addEventListener("click", () => {
+        if(t.classList.contains('present')) {
+           t.classList.replace('present', 'absent');
+        } else {
+           t.classList.replace('absent', 'present');
+        }
+      });
+    });
+
+    document.getElementById("all_absent").addEventListener("click", () => {
+      tiles.forEach(t => { t.classList.remove("present"); t.classList.add("absent"); });
+    });
+
+    document.getElementById("all_present").addEventListener("click", () => {
+      tiles.forEach(t => { t.classList.remove("absent"); t.classList.add("present"); });
+    });
+
+    document.querySelectorAll(".timeslots td").forEach(td => {
+      if (!td.classList.contains("brktimeslot")) {
+        td.addEventListener("click", () => td.classList.toggle("timeslot-on"));
+      }
+    });
+  </script>
+</body>
+</html>

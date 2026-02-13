@@ -1,0 +1,376 @@
+/* ========================================
+   1. VARIABLES & RESET (Metronic Palette)
+   ======================================== */
+:root {
+  /* Brand Colors */
+  --primary: #009ef7;       /* Metronic Blue */
+  --primary-active: #0095e8;
+  --primary-light: #f1faff;
+  
+  /* State Colors */
+  --success: #50cd89;       /* Emerald Green */
+  --success-light: #e8fff3;
+  --danger: #f1416c;        /* Soft Red */
+  --danger-light: #fff5f8;
+  --warning: #ffc700;
+  --warning-light: #fff8dd;
+
+  /* Neutrals */
+  --text-dark: #181c32;
+  --text-muted: #7e8299;
+  --text-gray: #a1a5b7;
+  --bg-body: #f5f8fa;       /* Light Blue-Grey Background */
+  --bg-card: #ffffff;
+  --border-color: #eff2f5;
+  
+  /* Properties */
+  --radius: 0.85rem;        /* 12-14px rounded corners */
+  --shadow-sm: 0 0.1rem 1rem 0.25rem rgba(0, 0, 0, 0.05);
+  --font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-body);
+  color: var(--text-dark);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   2. LAYOUT & TYPOGRAPHY
+   ======================================== */
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: clamp(15px, 2vw, 30px);
+}
+
+main {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.dashboard-title {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem); /* Fluid Font */
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+}
+
+/* ========================================
+   3. CARDS & SURFACES
+   ======================================== */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: 2rem;
+  transition: transform 0.2s ease;
+}
+
+/* ========================================
+   4. BENTO GRID (The Layout Engine)
+   ======================================== */
+.lecture-grid {
+  display: grid;
+  /* 4-column asymmetric grid */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+/* Bento Spans: Making certain fields larger */
+.field:nth-of-type(1) { grid-column: span 2; } /* Subject */
+.field:nth-of-type(2) { grid-column: span 2; } /* Topic */
+.field:nth-of-type(3) { grid-column: span 1; } /* Date */
+.field:nth-of-type(4) { grid-column: span 3; } /* Time Slot (Wide) */
+
+@media (max-width: 992px) {
+  .lecture-grid { grid-template-columns: repeat(2, 1fr); }
+  .field:nth-of-type(1), .field:nth-of-type(2), .field:nth-of-type(4) { grid-column: span 2; }
+}
+
+@media (max-width: 576px) {
+  .lecture-grid { grid-template-columns: 1fr; }
+  .field:nth-of-type(n) { grid-column: span 1; }
+}
+
+/* ========================================
+   5. FORM CONTROLS
+   ======================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field__label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.field__control {
+  background-color: var(--bg-body);
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+  border-radius: 0.65rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.field__control:focus {
+  outline: none;
+  background-color: var(--bg-card);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* ========================================
+   6. TIMESLOT COMPONENT
+   ======================================== */
+.timeslot-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 0.65rem;
+  background: var(--bg-body);
+}
+
+.timelabels, .timeslots {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px; /* Protect on mobile */
+}
+
+.timelabels td {
+  padding: 10px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border-color);
+}
+
+.timeslots td {
+  height: 40px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.timeslots td:hover { background: var(--primary-light); }
+
+.timeslots td.timeslot-on {
+  background: var(--primary);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.2);
+}
+
+.brktimeslot {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--danger-light),
+    var(--danger-light) 10px,
+    #fff 10px,
+    #fff 20px
+  ) !important;
+  cursor: not-allowed !important;
+}
+
+/* ========================================
+   7. ATTENDANCE GRID (Fluid)
+   ======================================== */
+.attendance-grid {
+  display: grid;
+  /* Fluid sizing: min 110px, max fill space */
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.student-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem 0.5rem;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+/* Status: Present (Green) */
+.student-tile.present {
+  background: var(--success-light);
+  border: 1px solid var(--success-light);
+  color: var(--success);
+}
+.student-tile.present .student-tile__roll { color: var(--success); }
+
+/* Status: Absent (Red) */
+.student-tile.absent {
+  background: var(--danger-light);
+  border: 1px solid var(--danger-light);
+  color: var(--danger);
+}
+.student-tile.absent .student-tile__roll { color: var(--danger); }
+
+.student-tile__roll {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.student-tile__name {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Hover Effect */
+.student-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* ========================================
+   8. BUTTONS & ACTIONS
+   ======================================== */
+.dashboard-actions { display: flex; gap: 10px; }
+.toolbar { display: flex; gap: 15px; margin-top: 2rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 0.65rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 158, 247, 0.3);
+}
+.btn--primary:hover { background: var(--primary-active); transform: translateY(-1px); }
+
+.btn--ghost {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.btn--ghost:hover { background: #e3f2fd; }
+
+.btn--success { background: var(--success); color: white; }
+.btn--danger { background: var(--danger); color: white; }
+
+/* ========================================
+   9. TABLES (Dashboard)
+   ======================================== */
+.table-wrap {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.responstable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 800px;
+}
+
+.responstable th {
+  background: var(--bg-body);
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 1rem 1.5rem;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.responstable td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.responstable tr:last-child td { border-bottom: none; }
+.responstable tbody tr:hover { background-color: var(--primary-light); }
+
+/* Badges/Pills */
+.pill {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.pill--action {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.pill--action:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.link {
+  color: var(--text-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+.link:hover { color: var(--primary); }
+
+/* Footer */
+.page-footer {
+  text-align: center;
+  margin-top: 3rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
